@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EaseCart — Christmas Deals & Shopping</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .pop-in {
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes snowfall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0.9; }
+      100% { transform: translateY(110vh) translateX(24px); opacity: 0.2; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-emerald-950 via-green-950 to-emerald-900 min-h-screen text-slate-900 overflow-x-hidden">
+
+  <!-- Falling Snowflakes Background Layer -->
+  <div id="snow-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+  <!-- Confetti Canvas for "Buy" Celebration -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-[100] w-full h-full"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       1. SIGN-IN / SIGN-UP SCREEN
+  ========================================================== -->
+  <div id="signin-screen" class="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-br from-emerald-950 via-red-900 to-rose-950 relative z-20">
+    <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-amber-300/60 p-7 sm:p-9 pop-in">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600 to-emerald-700 flex items-center justify-center shadow-lg shadow-red-500/30 mb-3 border border-amber-300/50">
+          <svg class="w-9 h-9 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-red-600 mb-1">🎄 Christmas Special</span>
+        <h1 class="text-3xl font-black tracking-tight text-slate-900">EaseCart</h1>
+        <p class="text-slate-500 mt-1 text-sm">Create or sign in to your account to unlock festive deals!</p>
+      </div>
+
+      <!-- Sign-In Form -->
+      <form id="signin-form" class="space-y-4" novalidate>
+        <!-- Step 1: Continue With Options -->
+        <div id="provider-step" class="space-y-2.5 pt-1">
+          <button
+            id="google-signin-btn"
+            type="button"
+            class="w-full py-3 px-5 rounded-2xl bg-white hover:bg-slate-50 active:scale-[0.98] border-2 border-slate-200 text-slate-800 font-bold text-sm shadow-sm flex items-center justify-center gap-3 transition-all cursor-pointer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.77z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.3 7.31 24 12 24z" />
+              <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26A11.98 11.98 0 000 12c0 1.94.46 3.77 1.26 5.38l4.02-3.1z" />
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.7 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.96 6.72-4.96z" />
+            </svg>
+            Continue with Google
+          </button>
+
+          <button
+            id="email-signin-btn"
+            type="button"
+            class="w-full py-3 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+          >
+            <span>✉️</span>
+            Continue with Email
+          </button>
+
+          <button
+            id="phone-signin-btn"
+            type="button"
+            class="w-full py-3 px-5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.98] text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+          >
+            <span>📱</span>
+            Continue with Phone Number
+          </button>
+        </div>
+
+        <!-- Step 1b: Inline Contact Input (shown when user picks Phone Number) -->
+        <div id="contact-step" class="hidden space-y-2.5 bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between">
+            <label id="contact-label" for="contact-input" class="text-xs font-bold uppercase tracking-wide text-slate-600">Phone Number</label>
+            <button id="cancel-contact-btn" type="button" class="text-xs font-bold text-slate-400 hover:text-slate-700 cursor-pointer">Back</button>
+          </div>
+          <input
+            id="contact-input"
+            type="tel"
+            placeholder="e.g. +91 98765 43210"
+            class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white focus:border-emerald-600 outline-none text-slate-900 text-sm font-medium transition-all"
+          />
+          <div id="password-field-wrap" class="space-y-1">
+            <label for="password-input" class="block text-xs font-bold uppercase tracking-wide text-slate-600">Password</label>
+            <input
+              id="password-input"
+              type="password"
+              placeholder="Enter your password (min 4 characters)"
+              class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white focus:border-emerald-600 outline-none text-slate-900 text-sm font-medium transition-all"
+            />
+          </div>
+          <p id="contact-error" class="hidden text-xs font-semibold text-rose-600">Please enter a valid value.</p>
+          <button
+            id="confirm-contact-btn"
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+          >
+            Continue →
+          </button>
+        </div>
+
+        <!-- Step 1c: 6-Digit Email OTP Verification Step -->
+        <div id="otp-step" class="hidden space-y-2.5 bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between">
+            <label for="otp-input" class="text-xs font-bold uppercase tracking-wide text-amber-900">Enter 6-Digit Code</label>
+            <button id="cancel-otp-btn" type="button" class="text-xs font-bold text-slate-400 hover:text-slate-700 cursor-pointer">Back</button>
+          </div>
+          <p id="otp-hint" class="text-xs text-amber-800">We sent a verification code to your email.</p>
+          <input
+            id="otp-input"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="e.g. 482910"
+            class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-200 bg-white focus:border-emerald-600 outline-none text-slate-900 text-sm font-bold tracking-widest text-center transition-all"
+          />
+          <p id="otp-error" class="hidden text-xs font-semibold text-rose-600">Invalid verification code.</p>
+          <button
+            id="verify-otp-btn"
+            type="button"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+          >
+            Verify Code →
+          </button><div class="flex items-center justify-between pt-1">
+  <button id="resend-otp-btn" type="button" class="text-xs font-extrabold text-emerald-700 hover:underline cursor-pointer">
+    Resend code
+  </button>
+  <span id="resend-status" class="text-[11px] font-semibold text-slate-500"></span>
+</div>
+
+        </div>
+
+        <!-- Step 2: Username Input (shown ONLY after Continue with option is completed) -->
+        <div id="username-step" class="hidden space-y-2.5 bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <label for="username-input" class="text-xs font-bold uppercase tracking-wide text-emerald-900">Choose Your Username</label>
+            <span id="auth-method-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-700 text-white">Verified</span>
+          </div>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 text-sm select-none">@</span>
+            <input
+              id="username-input"
+              type="text"
+              placeholder="e.g. aarav_deals"
+              class="w-full pl-8 pr-4 py-2.5 rounded-xl border-2 border-emerald-200 bg-white focus:border-emerald-600 outline-none text-slate-900 text-sm font-medium transition-all"
+            />
+          </div>
+          <p id="username-error" class="hidden text-xs font-semibold text-rose-600">Please type a username (at least 2 characters).</p>
+          <button
+            id="finish-username-btn"
+            type="submit"
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-red-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+          >
+            Save Username &amp; Continue →
+          </button>
+        </div>
+      </form>
+
+      <p class="mt-4 text-center text-[11px] text-slate-500 leading-relaxed">
+        By continuing, you agree to our
+        <button type="button" onclick="openLegalModal('privacy')" class="text-red-600 hover:text-red-700 font-bold underline cursor-pointer">privacy and policies</button>
+        and
+        <button type="button" onclick="openLegalModal('terms')" class="text-red-600 hover:text-red-700 font-bold underline cursor-pointer">terms and conditions</button>
+        on EaseCart.
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. REFERRAL POPUP ("Where did you hear or know about us?")
+  ========================================================== -->
+  <div id="referral-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-amber-300/60 p-7 sm:p-8 text-center pop-in">
+      <div class="text-4xl mb-3">🎅</div>
+      <h2 class="text-2xl font-black text-slate-900">Where did you hear or know about us?</h2>
+      <p class="text-slate-500 text-sm mt-1.5 mb-6">Pick one option to step straight into EaseCart Christmas Deals.</p>
+      <div class="grid grid-cols-1 gap-3">
+        <button type="button" onclick="selectReferral('YouTube')" class="w-full py-3.5 px-5 rounded-2xl bg-red-50 hover:bg-red-100 border-2 border-red-200 text-red-700 font-extrabold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95">
+          <span>▶️</span> YouTube
+        </button>
+        <button type="button" onclick="selectReferral('A Friend')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-emerald-700 font-extrabold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95">
+          <span>🤝</span> A Friend
+        </button>
+        <button type="button" onclick="selectReferral('Other')" class="w-full py-3.5 px-5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-amber-800 font-extrabold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95">
+          <span>✨</span> Other
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. MAIN APP SHELL (Sidebar + Content Area)
+  ========================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row relative z-20">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-30 bg-emerald-950/90 backdrop-blur-md border-b border-emerald-800/70 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <button id="mobile-menu-btn" type="button" class="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 cursor-pointer" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <span class="text-lg font-black text-white tracking-tight">EaseCart 🎄</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="mobile-phone-pill" class="text-xs font-bold text-emerald-100 bg-white/10 px-3 py-1.5 rounded-full truncate max-w-[120px]"></span>
+        <button type="button" onclick="switchView('cart')" class="relative p-2 rounded-xl bg-white/10 text-white cursor-pointer" aria-label="Cart">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="cart-badge hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-950/60 z-30 hidden lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white/95 backdrop-blur-md border-r border-amber-200/60 shadow-2xl lg:shadow-none flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-5 overflow-y-auto">
+        <!-- Brand -->
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-red-600 to-emerald-700 flex items-center justify-center shadow-md border border-amber-300/60">
+              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-xl font-black text-slate-900 leading-none">EaseCart</h1>
+              <p class="text-[11px] font-bold text-red-600 mt-0.5">🎄 Christmas Edition</p>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" type="button" class="lg:hidden p-1.5 rounded-xl bg-slate-100 text-slate-600 cursor-pointer">✕</button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="space-y-1.5">
+          <button data-nav="home" onclick="switchView('home')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all cursor-pointer text-slate-600 hover:bg-slate-100">
+            <!-- Home Symbol -->
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z" />
+            </svg>
+            Home
+          </button>
+
+          <button data-nav="store" onclick="selectCategory('All')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all cursor-pointer text-slate-600 hover:bg-slate-100">
+            <!-- Items Overlapped Symbol -->
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <rect x="4" y="4" width="11" height="11" rx="2.5" />
+              <rect x="9" y="9" width="11" height="11" rx="2.5" fill="currentColor" fill-opacity="0.12" />
+            </svg>
+            Item Store
+          </button>
+
+          <!-- Categories Expandable Section -->
+          <div class="pt-1">
+            <button id="categories-toggle-btn" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold text-slate-700 hover:bg-slate-100 transition-all cursor-pointer">
+              <span class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2h-4a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zm10 0a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4z" />
+                </svg>
+                Categories
+              </span>
+              <span id="categories-chevron" class="text-xs text-slate-400 transition-transform">▾</span>
+            </button>
+
+            <div id="categories-list" class="mt-1 pl-3 space-y-1">
+              <button data-cat="Fashion" onclick="selectCategory('Fashion')" class="cat-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-red-50 hover:text-red-700 transition-all cursor-pointer">
+                <!-- Cloth Symbol -->
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 4l4 3-2 4-2-1v10H8V10l-2 1-2-4 4-3c1 1.5 2 2 4 2s3-.5 4-2z" />
+                </svg>
+                Fashion
+              </button>
+
+              <button data-cat="Easy-life" onclick="selectCategory('Easy-life')" class="cat-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-all cursor-pointer">
+                <!-- Heart Monitor Machine Symbol -->
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <rect x="3" y="4" width="18" height="14" rx="2.5" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 11h3l1.5-3 2.5 6 1.5-3H19M8 21h8m-4-3v3" />
+                </svg>
+                Easy-life
+              </button>
+
+              <button data-cat="Toys and Aesthetics" onclick="selectCategory('Toys and Aesthetics')" class="cat-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition-all cursor-pointer">
+                <!-- Toy + Aesthetics Sparkles Behind -->
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 3l.8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8L19 3z" />
+                  <circle cx="9.5" cy="9.5" r="2.2" />
+                  <circle cx="14.5" cy="9.5" r="2.2" />
+                  <circle cx="12" cy="14" r="5" />
+                </svg>
+                Toys and Aesthetics
+              </button>
+
+              <button data-cat="Student use" onclick="selectCategory('Student use')" class="cat-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all cursor-pointer">
+                <!-- Graduate Student Symbol -->
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l10 5-10 5L2 8l10-5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5M22 10v6" />
+                </svg>
+                Student use
+              </button>
+            </div>
+          </div>
+
+          <button data-nav="cart" onclick="switchView('cart')" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold transition-all cursor-pointer text-slate-600 hover:bg-slate-100">
+            <span class="flex items-center gap-3">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              Cart
+            </span>
+            <span class="cart-badge hidden px-2 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-black">0</span>
+          </button>
+
+          <button data-nav="settings" onclick="switchView('settings')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all cursor-pointer text-slate-600 hover:bg-slate-100">
+            <!-- Gear Icon -->
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Settings
+          </button>
+        </nav>
+      </div>
+
+      <!-- Signed-in User Chip -->
+      <div class="p-4 border-t border-slate-100">
+        <div class="bg-slate-50 rounded-2xl p-3.5 flex items-center gap-3">
+          <div id="sidebar-avatar" class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-emerald-700 text-white font-black flex items-center justify-center text-sm shrink-0">
+            U
+          </div>
+          <div class="min-w-0">
+            <p id="sidebar-name" class="text-xs font-extrabold text-slate-900 truncate">—</p>
+            <p id="sidebar-phone" class="text-[11px] font-semibold text-slate-600 truncate">—</p>
+            <p id="sidebar-source" class="text-[10px] font-medium text-slate-400 truncate">Via: —</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+
+      <!-- TOP SANTA BANNER -->
+      <div class="bg-gradient-to-r from-red-700 via-red-600 to-emerald-800 rounded-3xl border-2 border-amber-300/70 p-4 sm:p-5 shadow-2xl flex items-center gap-4 text-white">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 bg-white/15 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl border border-amber-200/40">
+          🎅
+        </div>
+        <div class="min-w-0">
+          <span class="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Merry Christmas from EaseCart</span>
+          <h2 class="text-lg sm:text-2xl font-black tracking-tight leading-snug">Ho Ho Ho! Find great Christmas deals now!</h2>
+        </div>
+      </div>
+
+      <!-- ==================== HOME VIEW ==================== -->
+      <section id="view-home" class="hidden fade-in space-y-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl border border-amber-200/70 p-7 sm:p-10 shadow-xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-extrabold mb-3">Welcome to EaseCart</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Simple shopping, joyful festive deals.</h1>
+          <p class="text-slate-600 mt-3 max-w-2xl leading-relaxed">
+            Explore hand-picked items across Fashion, Easy-life, Toys and Aesthetics, and Student use. Click any product to see its full fun guide, add it to your cart, or hit Buy for an instant celebration!
+          </p>
+          <div class="flex flex-wrap gap-3 mt-6">
+            <button type="button" onclick="selectCategory('All')" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-red-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white font-extrabold text-sm shadow-lg cursor-pointer transition-all">
+              Browse Item Store →
+            </button>
+            <button type="button" onclick="switchView('cart')" class="px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-sm shadow-md cursor-pointer transition-all">
+              View My Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <button type="button" onclick="selectCategory('Fashion')" class="bg-white/95 rounded-2xl p-5 text-left border border-amber-200/60 hover:scale-[1.02] transition-all shadow-lg cursor-pointer">
+            <div class="text-2xl mb-2">🧥</div>
+            <p class="font-extrabold text-slate-900 text-sm">Fashion</p>
+            <p class="text-xs text-slate-500 mt-0.5">Cozy winter styles</p>
+          </button>
+          <button type="button" onclick="selectCategory('Easy-life')" class="bg-white/95 rounded-2xl p-5 text-left border border-amber-200/60 hover:scale-[1.02] transition-all shadow-lg cursor-pointer">
+            <div class="text-2xl mb-2">💓</div>
+            <p class="font-extrabold text-slate-900 text-sm">Easy-life</p>
+            <p class="text-xs text-slate-500 mt-0.5">Smart daily helpers</p>
+          </button>
+          <button type="button" onclick="selectCategory('Toys and Aesthetics')" class="bg-white/95 rounded-2xl p-5 text-left border border-amber-200/60 hover:scale-[1.02] transition-all shadow-lg cursor-pointer">
+            <div class="text-2xl mb-2">🧸</div>
+            <p class="font-extrabold text-slate-900 text-sm">Toys &amp; Aesthetics</p>
+            <p class="text-xs text-slate-500 mt-0.5">Gifts &amp; room glow</p>
+          </button>
+          <button type="button" onclick="selectCategory('Student use')" class="bg-white/95 rounded-2xl p-5 text-left border border-amber-200/60 hover:scale-[1.02] transition-all shadow-lg cursor-pointer">
+            <div class="text-2xl mb-2">🎓</div>
+            <p class="font-extrabold text-slate-900 text-sm">Student use</p>
+            <p class="text-xs text-slate-500 mt-0.5">Study &amp; desk gear</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== ITEM STORE VIEW ==================== -->
+      <section id="view-store" class="fade-in space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 id="store-heading" class="text-2xl sm:text-3xl font-black text-white tracking-tight drop-shadow-sm">All Christmas Deals</h1>
+            <p class="text-emerald-100 text-sm mt-1">Click any item for full details, fun usage tips, and instant Buy!</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectCategory('All')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer transition-all">All Items</button>
+          </div>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== CART VIEW ==================== -->
+      <section id="view-cart" class="hidden fade-in space-y-5 max-w-4xl">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight drop-shadow-sm">Your Cart</h1>
+          <p class="text-emerald-100 text-sm mt-1">Review your saved items and festive discounts.</p>
+        </div>
+
+        <div id="cart-items-container" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== SETTINGS VIEW ==================== -->
+      <section id="view-settings" class="hidden fade-in space-y-6 max-w-3xl">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight drop-shadow-sm">Settings</h1>
+          <p class="text-emerald-100 text-sm sm:text-base mt-1">Manage your Account Info, switch accounts, and festive preferences.</p>
+        </div>
+
+        <!-- Account Info Card -->
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl border border-amber-200/70 p-6 sm:p-8 shadow-xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div id="settings-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-emerald-700 text-white font-black text-xl flex items-center justify-center shadow-md">
+                U
+              </div>
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-900">Account Info</h2>
+                <p class="text-xs text-slate-500">Your active EaseCart profile details</p>
+              </div>
+            </div>
+            <button id="edit-profile-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all cursor-pointer">
+              ✏️ Edit Profile
+            </button>
+          </div>
+
+          <div id="profile-display-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="bg-slate-50 rounded-2xl p-4">
+              <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Username</p>
+              <p id="settings-name" class="text-base font-extrabold text-slate-900 mt-1 truncate">—</p>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4">
+              <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Phone Number</p>
+              <p id="settings-phone" class="text-base font-extrabold text-slate-900 mt-1 truncate">—</p>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4">
+              <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Password</p>
+              <p id="settings-password-mask" class="text-base font-extrabold text-slate-700 mt-1 tracking-widest">••••••••</p>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4">
+              <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Heard About Us Via</p>
+              <p id="settings-source" class="text-base font-extrabold text-red-600 mt-1">—</p>
+            </div>
+          </div>
+
+          <!-- Inline Edit Profile Form -->
+          <form id="edit-profile-form" class="hidden space-y-3 bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Username</label>
+                <input id="edit-name-input" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-emerald-600" required />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Phone Number</label>
+                <input id="edit-phone-input" type="tel" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-emerald-600" required />
+              </div>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Save Changes</button>
+              <button id="cancel-edit-profile-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Switch Accounts Card -->
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl border border-amber-200/70 p-6 sm:p-8 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Switch Accounts</h2>
+              <p class="text-xs text-slate-500">Jump between your saved EaseCart accounts or add a new one</p>
+            </div>
+            <button id="add-account-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all cursor-pointer">
+              + Add Another Account
+            </button>
+          </div>
+          <div id="accounts-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Festive & Legal Card -->
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl border border-amber-200/70 p-6 sm:p-8 shadow-xl space-y-5">
+          <div class="space-y-3">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">🎄 Festive Visual Effects</p>
+            <label class="flex items-center justify-between bg-slate-50 rounded-2xl p-4 cursor-pointer">
+              <div>
+                <p class="text-sm font-bold text-slate-900">Falling Snowflakes</p>
+                <p class="text-xs text-slate-500">Toggle gentle winter snowfall in the background</p>
+              </div>
+              <input id="toggle-snow" type="checkbox" class="w-5 h-5 accent-emerald-600 cursor-pointer" checked />
+            </label>
+            <label class="flex items-center justify-between bg-slate-50 rounded-2xl p-4 cursor-pointer">
+              <div>
+                <p class="text-sm font-bold text-slate-900">Confetti Celebration</p>
+                <p class="text-xs text-slate-500">Burst confetti when clicking Buy</p>
+              </div>
+              <input id="toggle-confetti" type="checkbox" class="w-5 h-5 accent-red-600 cursor-pointer" checked />
+            </label>
+          </div>
+
+          <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-sm text-indigo-900 space-y-1">
+            <p class="font-bold">📧 Store Owner Order Alerts</p>
+            <p class="text-indigo-700 leading-relaxed">
+              When you click <strong>Buy</strong>, EaseCart prepares an instant order alert with your phone number and sends it directly to <strong>vivaanm614@gmail.com</strong> via your email app.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <div class="flex gap-4 text-xs font-bold text-slate-500">
+              <button type="button" onclick="openLegalModal('privacy')" class="hover:text-red-600 underline cursor-pointer">Privacy &amp; Policies</button>
+              <button type="button" onclick="openLegalModal('terms')" class="hover:text-red-600 underline cursor-pointer">Terms &amp; Conditions</button>
+            </div>
+            <button id="signout-btn" type="button" class="px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-md transition-all cursor-pointer active:scale-95">
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       4. PRODUCT DETAIL MODAL
+  ========================================================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl pop-in">
+      <div id="modal-image" class="h-52 flex items-center justify-center text-7xl rounded-t-3xl"></div>
+      <div class="p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="modal-category" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold"></span>
+          <span id="modal-discount" class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-extrabold"></span>
+        </div>
+        <div>
+          <h2 id="modal-title" class="text-2xl font-black text-slate-900"></h2>
+          <div class="flex items-baseline gap-2.5 mt-1">
+            <span id="modal-price" class="text-2xl font-black text-emerald-700"></span>
+            <span id="modal-original" class="text-sm font-semibold text-slate-400 line-through"></span>
+          </div>
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-4 space-y-1.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">About this item</p>
+          <p id="modal-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-1.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">🎉 Where &amp; How to Use It</p>
+          <p id="modal-usage" class="text-sm text-amber-900 leading-relaxed"></p>
+        </div>
+        <!-- Optional external item purchase link -->
+        <div id="modal-buy-link-wrap" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 text-sm font-bold text-emerald-900">
+          <span>Click here to buy!- </span>
+          <a id="modal-buy-link" href="#" target="_blank" rel="noopener noreferrer" class="underline text-emerald-700 hover:text-emerald-900 break-all"></a>
+        </div>
+        <!-- Buy (Green), Add to Cart (Yellow), Back (Red) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+          <button id="modal-buy-btn" type="button" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 cursor-pointer active:scale-95 transition-all">
+            Buy
+          </button>
+          <button id="modal-cart-btn" type="button" class="py-3.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-sm shadow-lg shadow-amber-400/25 cursor-pointer active:scale-95 transition-all">
+            Add to Cart
+          </button>
+          <button id="modal-back-btn" type="button" class="py-3.5 px-4 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm shadow-lg shadow-rose-500/25 cursor-pointer active:scale-95 transition-all">
+            Back
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. ORDER SUCCESS MODAL
+  ========================================================== -->
+  <div id="success-modal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7 text-center pop-in space-y-4">
+      <div class="text-5xl">🎉</div>
+      <h2 class="text-2xl font-black text-emerald-700">Excellent deal, thank you!</h2>
+      <p id="success-details" class="text-sm text-slate-600 leading-relaxed"></p>
+      <a id="success-email-link" href="#" class="block w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-red-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white font-extrabold text-sm shadow-lg transition-all">
+        📧 Send Order Alert to vivaanm614@gmail.com
+      </a>
+      <button id="success-close-btn" type="button" class="w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-all cursor-pointer">
+        Keep Shopping
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. LEGAL MODAL (Privacy Policy / Terms & Conditions)
+  ========================================================== -->
+  <div id="legal-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[88vh] flex flex-col bg-white rounded-3xl shadow-2xl pop-in overflow-hidden">
+      <div class="px-6 sm:px-8 py-5 bg-gradient-to-r from-red-700 to-emerald-800 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">EaseCart Legal</span>
+          <h2 id="legal-modal-title" class="text-xl sm:text-2xl font-black">Privacy &amp; Policies</h2>
+        </div>
+        <button type="button" onclick="closeLegalModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="legal-modal-body" class="flex-1 overflow-y-auto p-6 sm:p-8 text-sm text-slate-600 leading-relaxed space-y-4"></div>
+      <div class="px-6 sm:px-8 py-4 border-t border-slate-100 bg-slate-50 flex justify-end">
+        <button type="button" onclick="closeLegalModal()" class="px-6 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm shadow-md transition-all cursor-pointer">
+          ← Back
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const OWNER_EMAIL = 'vivaanm614@gmail.com';
+    const CURRENCY = '₹';
+    // Replace with your Web Client ID from Google Cloud Console (must be hosted on http://localhost or https://)
+    const GOOGLE_CLIENT_ID = '';
+    const VERIFIER_API_URL = 'http://localhost:3001';
+    /**
+     * Product Catalog (Easily update prices, discounts, or add new items here!)
+     */
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Cozy Santa Knit Sweater',
+        category: 'Fashion',
+        price: 799,
+        originalPrice: 1299,
+        discount: '38% OFF',
+        emoji: '🧥',
+        imageUrl: '',
+        buyLink: '',
+        bg: 'bg-gradient-to-br from-red-100 to-rose-200',
+        desc: 'Super-soft holiday knit sweater designed for maximum winter warmth and festive photo vibes.',
+        usage: 'Wear it to Christmas parties, chilly evening walks, or while sipping hot cocoa by the couch. Instant holiday mood booster!'
+      },
+      {
+        id: 2,
+        name: 'Velvet Winter Scarf',
+        category: 'Fashion',
+        price: 349,
+        originalPrice: 599,
+        discount: '42% OFF',
+        emoji: '🧣',
+        imageUrl: '',
+        buyLink: '',
+        bg: 'bg-gradient-to-br from-emerald-100 to-teal-200',
+        desc: 'Lightweight plush scarf that wraps around comfortably without feeling heavy.',
+        usage: 'Loop it once for casual college days or double-wrap it for frosty mornings. Pairs with almost any jacket!'
+      },
+      {
+        id: 3,
+        name: 'Smart Pulse Health Monitor',
+        category: 'Easy-life',
+        price: 1199,
+        originalPrice: 1999,
+        discount: '40% OFF',
+        emoji: '💓',
+        imageUrl: '',
+        buyLink: '',
+        bg: 'bg-gradient-to-br from-sky-100 to-cyan-200',
+        desc: 'Compact everyday wellness monitor that gives quick, easy-to-read pulse and heart-rate checks.',
+        usage: 'Clip it on after workouts, morning walks, or whenever you want a quick wellness check at home or on the go.'
+      },
+      {
+        id: 4,
+        name: 'One-Touch Mini Air Purifier',
+        category: 'Easy-life',
+        price: 1499,
+        originalPrice: 2299,
+        discount: '35% OFF',
+        emoji: '🌬️',
+        imageUrl: '',
+        buyLink: '',
+        bg: 'bg-gradient-to-br from-indigo-100 to-blue-200',
+        desc: 'Whisper-quiet tabletop air freshener that keeps your bedroom or study desk feeling crisp.',
+        usage: 'Plug it near your bed or desk, tap once, and enjoy fresh air while you sleep, game, or finish homework.'
+      },
+      {
+        id: 5,
+        name: 'Plush Starlight Teddy',
+        category: 'Toys and Aesthetics',
+        price: 499,
+        originalPrice: 899,
+        discount: '44% OFF',
+        emoji: '🧸',
+        imageUrl: '',
+        buyLink: '',
+        bg: 'bg-gradient-to-br from-amber-100 to-orange-200',
+        desc: 'Huggable plush teddy with a gentle golden glow aesthetic that looks adorable on any shelf.',
+        usage: 'Gift it to a friend, place it on your desk for cozy vibes, or keep it on your bed as the ultimate movie-night buddy.'
+      },
+      {
+        id: 6,
+        name: 'Fairy Glow Bottle Lamp',
+        category: 'Toys and Aesthetics',
+        price: 299,
+        originalPrice: 499,
+        discount: '40% OFF',
+        emoji: '✨',
+        imageUrl: '',
+        buyLink: '',
+        bg: 'bg-gradient-to-br from-fuchsia-100 to-pink-200',
+        desc: 'Warm LED fairy-light jar that turns any dull corner into a magical Christmas hangout spot.',
+        usage: 'Switch it on at sunset for dreamy room photos, chill study nights, or festive window decorations.'
+      },
+      {
+        id: 7,
+        name: 'Focus Study Desk Lamp',
+        category: 'Student use',
+        price: 599,
+        originalPrice: 999,
+        discount: '40% OFF',
+        emoji: '💡',
+        imageUrl: '',
+        buyLink: '',
+        bg: 'bg-gradient-to-br from-violet-100 to-indigo-200',
+        desc: 'Eye-friendly foldable LED lamp with three brightness modes for late-night revision.',
+        usage: 'Angle it right over your notebooks for zero-glare reading, sketching, or acing those midnight exam sprints.'
+      },
+      {
+        id: 8,
+        name: 'Pro Exam Planner Kit',
+        category: 'Student use',
+        price: 249,
+        originalPrice: 399,
+        discount: '38% OFF',
+        emoji: '📚',
+        imageUrl: '',
+        buyLink: '',
+        bg: 'bg-gradient-to-br from-lime-100 to-emerald-200',
+        desc: 'Color-coded weekly planner with sticky tabs and goal trackers to keep assignments stress-free.',
+        usage: 'Write your top 3 tasks every morning and tick them off like a boss. Studying actually feels satisfying!'
+      }
+    ];
+
+    /**
+     * State Management
+     */
+    const loadAccounts = () => {
+      try { return JSON.parse(localStorage.getItem('easecart_accounts') || '[]'); }
+      catch { return []; }
+    };
+
+    const state = {
+      accounts: loadAccounts(),
+      activeEmail: localStorage.getItem('easecart_active_email') || '',
+      name: '',
+      email: '',
+      phone: localStorage.getItem('easecart_phone') || '',
+      password: '',
+      source: localStorage.getItem('easecart_source') || '',
+      cart: JSON.parse(localStorage.getItem('easecart_cart') || '[]'),
+      activeView: 'store',
+      activeCategory: 'All',
+      selectedProduct: null,
+      snowEnabled: localStorage.getItem('easecart_snow') !== 'false',
+      confettiEnabled: localStorage.getItem('easecart_confetti') !== 'false'
+    };
+
+    function hydrateActiveUser() {
+      const found = state.accounts.find((a) => a.email === state.activeEmail);
+      if (found) {
+        state.name = found.name || '';
+        state.email = found.email || '';
+        state.phone = found.phone || '';
+        state.password = found.password || '';
+        state.source = found.source || '';
+      }
+    }
+    hydrateActiveUser();
+
+    const formatPrice = (num) => `${CURRENCY}${Number(num).toLocaleString('en-IN')}`;
+
+    function saveState() {
+      if (state.email) {
+        const idx = state.accounts.findIndex((a) => a.email === state.email);
+        const record = { name: state.name, email: state.email, phone: state.phone, password: state.password, source: state.source };
+        if (idx >= 0) state.accounts[idx] = record;
+        else state.accounts.push(record);
+        state.activeEmail = state.email;
+      }
+      localStorage.setItem('easecart_accounts', JSON.stringify(state.accounts));
+      localStorage.setItem('easecart_active_email', state.activeEmail);
+      localStorage.setItem('easecart_phone', state.phone);
+      localStorage.setItem('easecart_source', state.source);
+      localStorage.setItem('easecart_cart', JSON.stringify(state.cart));
+    }
+
+    /**
+     * Legal Modals
+     */
+    const LEGAL_CONTENT = {
+      privacy: {
+        title: 'Privacy & Policies',
+        html: `
+          <p class="text-xs text-slate-400 font-semibold">Effective Date: December 24, 2026</p>
+          <p>Welcome to <strong>EaseCart</strong>! Your privacy matters to us. This policy explains what information we collect and how we keep it safe.</p>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-1">1. Information We Collect</h3>
+            <p>When you sign in, you provide your <strong>full name</strong>, <strong>Gmail / email</strong>, <strong>phone number</strong>, <strong>password</strong>, and referral source. Your cart is saved locally in your browser.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-1">2. How We Use It</h3>
+            <p>Your details personalize your EaseCart experience, let you switch between saved accounts, and are included when you send an order alert email to the store owner.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-1">3. Contact</h3>
+            <p>Questions about privacy? Email <a href="mailto:${OWNER_EMAIL}" class="text-red-600 font-bold underline">${OWNER_EMAIL}</a>.</p>
+          </div>
+        `
+      },
+      terms: {
+        title: 'Terms & Conditions',
+        html: `
+          <p class="text-xs text-slate-400 font-semibold">Effective Date: December 24, 2026</p>
+          <p>By using <strong>EaseCart</strong>, you agree to these Terms &amp; Conditions.</p>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-1">1. Account Responsibility</h3>
+            <p>Please provide accurate details (Name, Gmail, and Phone Number) so order confirmations reach you smoothly.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-1">2. Pricing &amp; Discounts</h3>
+            <p>All prices and Christmas discounts shown on EaseCart may be updated by the store owner anytime.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-1">3. Order Confirmation</h3>
+            <p>Clicking <strong>Buy</strong> prepares an order alert email directed to <strong>${OWNER_EMAIL}</strong> with your item details and phone number.</p>
+          </div>
+        `
+      }
+    };
+
+    function openLegalModal(type) {
+      const doc = LEGAL_CONTENT[type] || LEGAL_CONTENT.privacy;
+      document.getElementById('legal-modal-title').textContent = doc.title;
+      document.getElementById('legal-modal-body').innerHTML = doc.html;
+      const modal = document.getElementById('legal-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Toast Notification
+     */
+    function showToast(message, icon = '✨') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pop-in bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-bold flex items-center gap-2 border border-white/10';
+      el.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2800);
+    }
+
+    /**
+     * Views & Navigation
+     */
+    function enterApp() {
+      document.getElementById('signin-screen').classList.add('hidden');
+      document.getElementById('referral-modal').classList.add('hidden');
+      document.getElementById('referral-modal').classList.remove('flex');
+      document.getElementById('app-shell').classList.remove('hidden');
+      updateUserDisplays();
+      renderProducts();
+      renderCart();
+      switchView(state.activeView || 'store');
+    }
+
+    function selectReferral(source) {
+      state.source = source;
+      saveState();
+      enterApp();
+      showToast(`Welcome to EaseCart! Found via ${source}`, '🎅');
+    }
+
+    function switchView(view) {
+      state.activeView = view;
+      ['home', 'store', 'cart', 'settings'].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle('bg-red-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-md', active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+      });
+      closeMobileSidebar();
+      if (view === 'cart') renderCart();
+    }
+
+    function selectCategory(cat) {
+      state.activeCategory = cat;
+      document.getElementById('store-heading').textContent = cat === 'All' ? 'All Christmas Deals' : `${cat} Deals`;
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        const active = btn.dataset.cat === cat;
+        btn.classList.toggle('bg-emerald-100', active);
+        btn.classList.toggle('text-emerald-800', active);
+      });
+      renderProducts();
+      switchView('store');
+    }
+
+    function updateCartBadges() {
+      const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.querySelectorAll('.cart-badge').forEach((badge) => {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      });
+    }
+
+    function updateUserDisplays() {
+      const initial = (state.name || state.email || 'U').trim().charAt(0).toUpperCase();
+      document.getElementById('sidebar-avatar').textContent = initial;
+      document.getElementById('sidebar-name').textContent = state.name || 'Guest';
+      document.getElementById('sidebar-phone').textContent = state.phone || '—';
+      document.getElementById('sidebar-source').textContent = `Via: ${state.source || '—'}`;
+      document.getElementById('mobile-phone-pill').textContent = state.name ? `👤 ${state.name.split(' ')[0]}` : (state.phone ? `📱 ${state.phone}` : '');
+      document.getElementById('settings-avatar').textContent = initial;
+      document.getElementById('settings-name').textContent = state.name || '—';
+      document.getElementById('settings-phone').textContent = state.phone || '—';
+      document.getElementById('settings-password-mask').textContent = state.password ? '•'.repeat(Math.min(Math.max(state.password.length, 6), 12)) : '••••••';
+      document.getElementById('settings-source').textContent = state.source || '—';
+      renderAccountsList();
+      updateCartBadges();
+    }
+
+    function renderAccountsList() {
+      const container = document.getElementById('accounts-list');
+      if (!container) return;
+      if (state.accounts.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400">No saved accounts yet.</p>`;
+        return;
+      }
+      container.innerHTML = state.accounts.map((acc) => {
+        const isCurrent = acc.email === state.activeEmail;
+        const init = (acc.name || acc.email || 'U').trim().charAt(0).toUpperCase();
+        return `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border ${isCurrent ? 'border-emerald-400 bg-emerald-50/60' : 'border-slate-200 bg-slate-50'}">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl ${isCurrent ? 'bg-emerald-600 text-white' : 'bg-slate-300 text-slate-700'} font-black flex items-center justify-center shrink-0">${init}</div>
+              <div class="min-w-0">
+                <p class="text-sm font-extrabold text-slate-900 truncate">${acc.name || 'EaseCart User'}</p>
+                <p class="text-xs text-slate-500 truncate">${acc.email} • ${acc.phone}</p>
+              </div>
+            </div>
+            ${isCurrent
+              ? `<span class="shrink-0 px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">Active</span>`
+              : `<button type="button" onclick="switchToAccount('${acc.email.replace(/'/g, "\\'")}')" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">Switch</button>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchToAccount(email) {
+      const target = state.accounts.find((a) => a.email === email);
+      if (!target) return;
+      state.activeEmail = target.email;
+      state.name = target.name;
+      state.email = target.email;
+      state.phone = target.phone;
+      state.password = target.password;
+      state.source = target.source;
+      saveState();
+      updateUserDisplays();
+      showToast(`Switched to ${target.name || target.email}!`, '🔄');
+    }
+
+    /**
+     * Render Products & Detail Modal
+     */
+    function renderProductMedia(product, sizeClass) {
+      if (product.imageUrl && product.imageUrl.trim()) {
+        const fallback = `https://placehold.co/600x400/ecfdf5/065f46?text=${encodeURIComponent(product.name)}`;
+        return `<img src="${product.imageUrl}" alt="${product.name}" onerror="this.onerror=null;this.src='${fallback}';" class="w-full h-full object-cover" />`;
+      }
+      return `<span class="${sizeClass} group-hover:scale-110 transition-transform">${product.emoji}</span>`;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const list = state.activeCategory === 'All'
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === state.activeCategory);
+
+      grid.innerHTML = list.map((p) => `
+        <button type="button" onclick="openProductModal(${p.id})" class="group text-left bg-white/95 backdrop-blur-md rounded-3xl overflow-hidden border border-amber-200/70 shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all cursor-pointer flex flex-col">
+          <div class="relative h-44 ${p.bg} flex items-center justify-center overflow-hidden">
+            ${renderProductMedia(p, 'text-6xl')}
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-black shadow-md">${p.discount}</span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/85 text-slate-700 text-[10px] font-extrabold">${p.category}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+            <h3 class="font-extrabold text-slate-900 text-base leading-snug">${p.name}</h3>
+            <div class="flex items-baseline gap-2">
+              <span class="text-xl font-black text-emerald-700">${formatPrice(p.price)}</span>
+              <span class="text-xs font-semibold text-slate-400 line-through">${formatPrice(p.originalPrice)}</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      state.selectedProduct = p;
+      const img = document.getElementById('modal-image');
+      img.className = `h-52 flex items-center justify-center rounded-t-3xl overflow-hidden ${p.bg}`;
+      img.innerHTML = renderProductMedia(p, 'text-7xl');
+      document.getElementById('modal-category').textContent = p.category;
+      document.getElementById('modal-discount').textContent = p.discount;
+      document.getElementById('modal-title').textContent = p.name;
+      document.getElementById('modal-price').textContent = formatPrice(p.price);
+      document.getElementById('modal-original').textContent = formatPrice(p.originalPrice);
+      document.getElementById('modal-desc').textContent = p.desc;
+      document.getElementById('modal-usage').textContent = p.usage;
+
+      const linkWrap = document.getElementById('modal-buy-link-wrap');
+      const linkEl = document.getElementById('modal-buy-link');
+      if (p.buyLink && p.buyLink.trim()) {
+        linkEl.href = p.buyLink.trim();
+        linkEl.textContent = p.buyLink.trim();
+        linkWrap.classList.remove('hidden');
+      } else {
+        linkEl.href = '#';
+        linkEl.textContent = '';
+        linkWrap.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Cart Logic
+     */
+    function addToCart(product) {
+      const existing = state.cart.find((c) => c.id === product.id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ ...product, qty: 1 });
+      saveState();
+      updateCartBadges();
+      showToast(`${product.name} added to Cart!`, '🛒');
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter((c) => c.id !== id);
+      saveState();
+      updateCartBadges();
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white/95 rounded-3xl p-10 text-center shadow-xl border border-amber-200/70">
+            <div class="text-5xl mb-3">🛒</div>
+            <h3 class="text-xl font-black text-slate-900">Your cart is empty</h3>
+            <p class="text-slate-500 text-sm mt-1 mb-5">Go grab some awesome Christmas deals!</p>
+            <button type="button" onclick="selectCategory('All')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">Browse Item Store</button>
+          </div>
+        `;
+        return;
+      }
+
+      const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      container.innerHTML = state.cart.map((item) => `
+        <div class="bg-white/95 rounded-2xl p-4 shadow-lg border border-amber-200/60 flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl ${item.bg} flex items-center justify-center text-3xl shrink-0 overflow-hidden">${renderProductMedia(item, 'text-3xl')}</div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-extrabold text-slate-900 truncate">${item.name}</h4>
+            <div class="flex flex-wrap items-center gap-2 mt-0.5">
+              <span class="text-sm font-black text-emerald-700">${formatPrice(item.price)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold">${item.discount}</span>
+              <span class="text-xs font-bold text-slate-500">Qty: ${item.qty}</span>
+            </div>
+          </div>
+          <button type="button" onclick="removeFromCart(${item.id})" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-extrabold cursor-pointer">Remove</button>
+        </div>
+      `).join('') + `
+        <div class="bg-white/95 rounded-3xl p-5 shadow-xl border border-amber-200/70 flex flex-wrap items-center justify-between gap-4 mt-4">
+          <div>
+            <p class="text-xs font-bold uppercase text-slate-400">Cart Total</p>
+            <p class="text-2xl font-black text-slate-900">${formatPrice(total)}</p>
+          </div>
+          <button type="button" onclick="buyCartAll()" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg cursor-pointer active:scale-95">
+            Buy All Now
+          </button>
+        </div>
+      `;
+    }
+
+    /**
+     * Buy Celebration + Confetti + Gmail Notification
+     */
+    function triggerBuySuccess(itemSummary, totalPrice) {
+      closeProductModal();
+      if (state.confettiEnabled) launchConfetti();
+
+      const subject = encodeURIComponent(`New EaseCart Order from ${state.name || state.phone}`);
+      const body = encodeURIComponent(
+        `Hi Vivaan,\n\nA new order was just placed on EaseCart!\n\n` +
+        `Customer Name: ${state.name || 'N/A'}\n` +
+        `Customer Phone: ${state.phone}\n` +
+        `Customer Gmail: ${state.email || 'N/A'}\n` +
+        `Heard About Us Via: ${state.source}\n\n` +
+        `Items: ${itemSummary}\n` +
+        `Total: ${formatPrice(totalPrice)}\n`
+      );
+      document.getElementById('success-email-link').href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+      document.getElementById('success-details').textContent =
+        `Your order for ${itemSummary} (${formatPrice(totalPrice)}) is confirmed! Tap below to send your phone number (${state.phone}) to ${OWNER_EMAIL}.`;
+
+      const modal = document.getElementById('success-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function buyCartAll() {
+      const summary = state.cart.map((i) => `${i.name} (x${i.qty})`).join(', ');
+      const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      triggerBuySuccess(summary, total);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#ef4444', '#10b981', '#f59e0b', '#ffffff', '#3b82f6', '#ec4899'];
+      const particles = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.4,
+        r: 4 + Math.random() * 6,
+        dx: -3 + Math.random() * 6,
+        dy: 3 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.fillRect(p.x, p.y, p.r, p.r * 0.65);
+          p.x += p.dx;
+          p.y += p.dy;
+        });
+        frame++;
+        if (frame < 130) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    /**
+     * Falling Snowflakes
+     */
+    function renderSnow() {
+      const layer = document.getElementById('snow-layer');
+      if (!layer) return;
+      if (!state.snowEnabled) { layer.innerHTML = ''; return; }
+      if (layer.childElementCount > 0) return;
+      const flakes = ['❄', '❅', '❆', '•'];
+      for (let i = 0; i < 30; i++) {
+        const flake = document.createElement('span');
+        flake.textContent = flakes[i % flakes.length];
+        flake.style.position = 'absolute';
+        flake.style.top = `${Math.random() * -100}%`;
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.fontSize = `${10 + Math.random() * 14}px`;
+        flake.style.color = 'rgba(255, 255, 255, 0.72)';
+        flake.style.userSelect = 'none';
+        flake.style.animation = `snowfall ${6 + Math.random() * 8}s linear ${Math.random() * 6}s infinite`;
+        layer.appendChild(flake);
+      }
+    }
+
+    /**
+     * Mobile Sidebar Helpers
+     */
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+
+    /**
+     * Event Listeners
+     */
+    document.getElementById('mobile-menu-btn').addEventListener('click', openMobileSidebar);
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+    document.getElementById('sidebar-backdrop').addEventListener('click', closeMobileSidebar);
+
+    document.getElementById('categories-toggle-btn').addEventListener('click', () => {
+      document.getElementById('categories-list').classList.toggle('hidden');
+      document.getElementById('categories-chevron').classList.toggle('-rotate-90');
+    });
+
+    document.getElementById('modal-buy-btn').addEventListener('click', () => {
+      if (state.selectedProduct) triggerBuySuccess(state.selectedProduct.name, state.selectedProduct.price);
+    });
+    document.getElementById('modal-cart-btn').addEventListener('click', () => {
+      if (state.selectedProduct) addToCart(state.selectedProduct);
+    });
+    document.getElementById('modal-back-btn').addEventListener('click', closeProductModal);
+    document.getElementById('product-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'product-modal') closeProductModal();
+    });
+
+    document.getElementById('success-close-btn').addEventListener('click', () => {
+      const m = document.getElementById('success-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    let pendingAuthMethod = 'email';
+    let authCompleted = false;
+    let awaitingOtp = false;
+    let pendingEmail = '';
+    let pendingPassword = '';
+
+    function resetSigninSteps() {
+      authCompleted = false;
+      awaitingOtp = false;
+      document.getElementById('provider-step').classList.remove('hidden');
+      document.getElementById('contact-step').classList.add('hidden');
+      document.getElementById('otp-step').classList.add('hidden');
+      document.getElementById('username-step').classList.add('hidden');
+      document.getElementById('contact-error').classList.add('hidden');
+      document.getElementById('otp-error').classList.add('hidden');
+      document.getElementById('username-error').classList.add('hidden');
+      document.getElementById('password-input').value = '';
+      document.getElementById('otp-input').value = '';
+      document.getElementById('username-input').value = '';
+    }
+
+    function openUsernameStep(methodLabel, suggestedUsername = '') {
+      authCompleted = true;
+      awaitingOtp = false;
+      document.getElementById('provider-step').classList.add('hidden');
+      document.getElementById('contact-step').classList.add('hidden');
+      document.getElementById('otp-step').classList.add('hidden');
+      const userStep = document.getElementById('username-step');
+      document.getElementById('auth-method-badge').textContent = methodLabel;
+      const userInput = document.getElementById('username-input');
+      userInput.value = suggestedUsername;
+      document.getElementById('username-error').classList.add('hidden');
+      userStep.classList.remove('hidden');
+      userInput.focus();
+    }
+
+    function openContactStep() {
+      pendingAuthMethod = 'phone';
+      authCompleted = false;
+      document.getElementById('provider-step').classList.add('hidden');
+      document.getElementById('username-step').classList.add('hidden');
+      const step = document.getElementById('contact-step');
+      const label = document.getElementById('contact-label');
+      const input = document.getElementById('contact-input');
+      const pwInput = document.getElementById('password-input');
+      document.getElementById('contact-error').classList.add('hidden');
+
+      label.textContent = 'Phone Number';
+      input.type = 'tel';
+      input.placeholder = 'e.g. +91 98765 43210';
+      input.value = state.phone && state.phone !== 'Email Account' && state.phone !== 'Google Account' ? state.phone : '';
+      pwInput.value = '';
+      step.classList.remove('hidden');
+      input.focus();
+    }
+
+    function openReferralModal() {
+      const refModal = document.getElementById('referral-modal');
+      refModal.classList.remove('hidden');
+      refModal.classList.add('flex');
+    }
+
+    document.getElementById('cancel-contact-btn').addEventListener('click', resetSigninSteps);
+    document.getElementById('cancel-otp-btn').addEventListener('click', resetSigninSteps);
+
+    document.getElementById('verify-otp-btn').addEventListener('click', async () => {
+      const code = document.getElementById('otp-input').value.trim();
+      const otpErr = document.getElementById('otp-error');
+      if (!/^\d{6}$/.test(code)) {
+        otpErr.textContent = 'Please enter the 6-digit code sent to your email.';
+        otpErr.classList.remove('hidden');
+        return;
+      }
+      try {
+        const res = await fetch(`${VERIFIER_API_URL}/api/verify-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: pendingEmail, code })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          otpErr.textContent = data.error || 'Incorrect or expired verification code.';
+          otpErr.classList.remove('hidden');
+          return;
+        }
+        otpErr.classList.add('hidden');
+        state.email = pendingEmail;
+        state.phone = state.phone || 'Email Account';
+        state.password = pendingPassword;
+        openUsernameStep('Email Verified', '');
+      } catch {
+        otpErr.textContent = 'Cannot reach server.js at http://localhost:3001.';
+        otpErr.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('signin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (awaitingOtp) {
+        document.getElementById('verify-otp-btn').click();
+        return;
+      }
+
+      if (authCompleted) {
+        const userInput = document.getElementById('username-input');
+        const usernameVal = userInput.value.trim();
+        const ok = usernameVal.length >= 2;
+        document.getElementById('username-error').classList.toggle('hidden', ok);
+        if (!ok) {
+          userInput.focus();
+          return;
+        }
+        state.name = usernameVal;
+        saveState();
+        openReferralModal();
+        return;
+      }
+
+      const raw = document.getElementById('contact-input').value.trim();
+      const passwordVal = document.getElementById('password-input').value;
+      const errEl = document.getElementById('contact-error');
+
+      if (pendingAuthMethod === 'email') {
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw);
+        if (!validEmail) {
+          errEl.textContent = 'Please enter a valid email address.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (passwordVal.length < 4) {
+          errEl.textContent = 'Please enter your password (at least 4 characters).';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        // If this email already has an EaseCart account, verify the password matches
+        const existingAccount = state.accounts.find((a) => a.email.toLowerCase() === raw.toLowerCase());
+        if (existingAccount && existingAccount.password && existingAccount.password !== passwordVal) {
+          errEl.textContent = 'Incorrect password for this email account.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        errEl.classList.add('hidden');
+        const submitBtn = document.getElementById('confirm-contact-btn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Checking email...';
+
+        try {
+          // 1. Check domain / MX records
+          const domainRes = await fetch(`${VERIFIER_API_URL}/api/check-email-domain`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: raw })
+          });
+          const domainData = await domainRes.json();
+          if (!domainData.valid) {
+            errEl.textContent = domainData.reason || 'That email domain cannot receive mail.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          // 2. Send 6-digit OTP to the inbox
+          const otpRes = await fetch(`${VERIFIER_API_URL}/api/send-otp`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: raw })
+          });
+          const otpData = await otpRes.json();
+          if (!otpRes.ok || !otpData.ok) {
+            errEl.textContent = otpData.error || 'Could not send verification code. Check SMTP settings.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          pendingEmail = raw;
+          pendingPassword = passwordVal;
+          awaitingOtp = true;
+          document.getElementById('contact-step').classList.add('hidden');
+          document.getElementById('otp-hint').textContent = `We sent a 6-digit code to ${raw}.`;
+          document.getElementById('otp-step').classList.remove('hidden');
+          document.getElementById('otp-input').focus();
+        } catch {
+          // Strict mode: never let the user continue without verifying the real OTP
+          errEl.textContent = 'Verification server is offline. Please start server.js to receive and verify your 6-digit OTP.';
+          errEl.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Continue →';
+        }
+        return;
+      }
+
+      const digits = raw.replace(/\D/g, '');
+      if (digits.length < 7) {
+        errEl.textContent = 'Please enter a valid phone number (at least 7 digits).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (passwordVal.length < 4) {
+        errEl.textContent = 'Please enter your password (at least 4 characters).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const phoneEmail = `${digits}@phone.easecart.local`;
+      const existingPhoneAcc = state.accounts.find((a) => a.phone === raw || a.email === phoneEmail);
+      if (existingPhoneAcc && existingPhoneAcc.password && existingPhoneAcc.password !== passwordVal) {
+        errEl.textContent = 'Incorrect password for this phone account.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      state.phone = raw;
+      state.email = state.email || phoneEmail;
+      state.password = passwordVal;
+      errEl.classList.add('hidden');
+      openUsernameStep('Phone Verified', '');
+    });
+
+    // Decode JWT payload from Google Identity Services credential response
+    function parseJwtPayload(token) {
+      try {
+        const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        return JSON.parse(atob(base64));
+      } catch {
+        return null;
+      }
+    }
+
+    function handleGoogleCredentialResponse(response) {
+      const payload = parseJwtPayload(response?.credential || '');
+      if (!payload || !payload.email) {
+        showToast('Could not verify Google account.', '⚠️');
+        return;
+      }
+      state.email = payload.email;
+      state.phone = state.phone || 'Google Account';
+      state.password = state.password || 'google-verified';
+      openUsernameStep('Google Verified', '');
+    }
+
+    document.getElementById('google-signin-btn').addEventListener('click', () => {
+      if (!GOOGLE_CLIENT_ID) {
+        pendingAuthMethod = 'email';
+        authCompleted = false;
+        document.getElementById('provider-step').classList.add('hidden');
+        document.getElementById('username-step').classList.add('hidden');
+        const step = document.getElementById('contact-step');
+        const label = document.getElementById('contact-label');
+        const input = document.getElementById('contact-input');
+        const pwInput = document.getElementById('password-input');
+        document.getElementById('contact-error').classList.add('hidden');
+
+        label.textContent = 'Google Email Address';
+        input.type = 'email';
+        input.placeholder = 'e.g. yourname@gmail.com';
+        input.value = state.email && !state.email.endsWith('@phone.easecart.local') ? state.email : '';
+        pwInput.value = '';
+        step.classList.remove('hidden');
+        showToast('Enter your Google email & password first, then username.', '🔑');
+        input.focus();
+        return;
+      }
+      if (!window.google?.accounts?.id) {
+        showToast('Google Sign-In script is not loaded yet.', '⚠️');
+        return;
+      }
+      window.google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleGoogleCredentialResponse
+      });
+      window.google.accounts.id.prompt();
+    });
+
+    document.getElementById('email-signin-btn').addEventListener('click', () => {
+      pendingAuthMethod = 'email';
+      authCompleted = false;
+      document.getElementById('provider-step').classList.add('hidden');
+      document.getElementById('username-step').classList.add('hidden');
+      const step = document.getElementById('contact-step');
+      const label = document.getElementById('contact-label');
+      const input = document.getElementById('contact-input');
+      const pwInput = document.getElementById('password-input');
+      document.getElementById('contact-error').classList.add('hidden');
+
+      label.textContent = 'Email Address';
+      input.type = 'email';
+      input.placeholder = 'e.g. you@example.com';
+      input.value = state.email && !state.email.endsWith('@phone.easecart.local') ? state.email : '';
+      pwInput.value = '';
+      step.classList.remove('hidden');
+      input.focus();
+    });
+
+    document.getElementById('phone-signin-btn').addEventListener('click', () => openContactStep());
+
+    document.getElementById('edit-profile-btn').addEventListener('click', () => {
+      document.getElementById('edit-name-input').value = state.name;
+      document.getElementById('edit-phone-input').value = state.phone;
+      document.getElementById('edit-profile-form').classList.remove('hidden');
+      document.getElementById('profile-display-grid').classList.add('hidden');
+    });
+
+    document.getElementById('cancel-edit-profile-btn').addEventListener('click', () => {
+      document.getElementById('edit-profile-form').classList.add('hidden');
+      document.getElementById('profile-display-grid').classList.remove('hidden');
+    });
+
+    document.getElementById('edit-profile-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.name = document.getElementById('edit-name-input').value.trim();
+      state.phone = document.getElementById('edit-phone-input').value.trim();
+      saveState();
+      updateUserDisplays();
+      document.getElementById('edit-profile-form').classList.add('hidden');
+      document.getElementById('profile-display-grid').classList.remove('hidden');
+      showToast('Profile updated!', '✅');
+    });
+
+    document.getElementById('add-account-btn').addEventListener('click', () => {
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('signin-screen').classList.remove('hidden');
+      document.getElementById('contact-input').value = '';
+      resetSigninSteps();
+    });
+
+    document.getElementById('legal-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'legal-modal') closeLegalModal();
+    });
+
+    document.getElementById('signout-btn').addEventListener('click', () => {
+      state.activeEmail = '';
+      state.name = '';
+      state.email = '';
+      state.phone = '';
+      state.password = '';
+      state.source = '';
+      localStorage.removeItem('easecart_active_email');
+      localStorage.removeItem('easecart_phone');
+      localStorage.removeItem('easecart_source');
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('signin-screen').classList.remove('hidden');
+      document.getElementById('contact-input').value = '';
+      resetSigninSteps();
+      showToast('Signed out successfully', '👋');
+    });
+
+    document.getElementById('toggle-snow').addEventListener('change', (e) => {
+      state.snowEnabled = e.target.checked;
+      localStorage.setItem('easecart_snow', state.snowEnabled);
+      renderSnow();
+    });
+
+    document.getElementById('toggle-confetti').addEventListener('change', (e) => {
+      state.confettiEnabled = e.target.checked;
+      localStorage.setItem('easecart_confetti', state.confettiEnabled);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('toggle-snow').checked = state.snowEnabled;
+      document.getElementById('toggle-confetti').checked = state.confettiEnabled;
+      renderSnow();
+      if (state.activeEmail && state.phone && state.source) {
+        enterApp();
+      }
+    });
+  </script><script>
+  (function () {
+    const resendBtn = document.getElementById('resend-otp-btn');
+    const statusEl = document.getElementById('resend-status');
+    const contactInput = document.getElementById('contact-input');
+    const otpError = document.getElementById('otp-error');
+    if (!resendBtn) return;
+
+    let timer = null;
+    function startCooldown(sec = 30) {
+      let left = sec;
+      resendBtn.disabled = true;
+      resendBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      resendBtn.textContent = `Resend code (${left}s)`;
+      clearInterval(timer);
+      timer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(timer);
+          resendBtn.disabled = false;
+          resendBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+          resendBtn.textContent = 'Resend code';
+        } else {
+          resendBtn.textContent = `Resend code (${left}s)`;
+        }
+      }, 1000);
+    }
+
+    resendBtn.addEventListener('click', async () => {
+      const email = (contactInput && contactInput.value || '').trim();
+      if (!email) return;
+      statusEl.textContent = 'Sending...';
+      if (otpError) otpError.classList.add('hidden');
+      try {
+        const res = await fetch('http://localhost:3001/api/send-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        if (!res.ok) throw new Error();
+        statusEl.textContent = 'Sent!';
+        startCooldown(30);
+      } catch {
+        statusEl.textContent = 'Server offline';
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
